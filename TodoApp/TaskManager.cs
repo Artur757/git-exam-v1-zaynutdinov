@@ -14,6 +14,7 @@ public class TaskManager
 
     public TaskItem AddTask(string title)
     {
+        if (string.IsNullOrWhiteSpace(title)) throw new ArgumentException("Title cannot be empty");
         var task = new TaskItem { Id = _nextId++, Title = title, Done = false };
         _tasks.Add(task);
         return task;
